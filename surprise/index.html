@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Для тебя · 너를 위해</title>
+<meta name="description" content="Для тебя · 너를 위해 · For you">
+<meta name="theme-color" content="#0d0b24">
+<meta property="og:title" content="Для тебя · 너를 위해">
+<meta property="og:description" content="A few words, just for you.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌸%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Gowun+Batang:wght@400;700&family=Marck+Script&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --top:#0d0b24; --bottom:#1d1a47; --glow:0;
+    --ink:#fdf6ee; --soft:rgba(253,246,238,.78);
+    --rose:#f7c1cc; --gold:#f2d49b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--top);color:var(--ink);
+    font-family:'Cormorant Garamond','Gowun Batang',Georgia,serif;
+    font-size:clamp(1.3rem,4.4vw,1.85rem);line-height:1.5;font-weight:400;
+    overflow-x:hidden;
+  }
+  body.locked{overflow:hidden;height:100svh}
+
+  /* ---------- fixed backdrop ---------- */
+  #sky{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,var(--top),var(--bottom))}
+  #dawn{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--glow);
+    background:radial-gradient(120% 60% at 50% 108%,rgba(255,196,150,.55),rgba(255,150,150,.22) 45%,transparent 70%)}
+  #fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+  #bar{position:fixed;top:0;left:0;right:0;height:2px;z-index:50;transform-origin:0 50%;transform:scaleX(0);
+    background:linear-gradient(90deg,var(--rose),var(--gold))}
+
+  /* ---------- language voices ---------- */
+  .ru{font-family:'Marck Script','Cormorant Garamond',cursive;color:var(--rose);font-weight:400;letter-spacing:.01em}
+  .ko{font-family:'Gowun Batang',serif;color:var(--gold);letter-spacing:.01em;word-break:keep-all;overflow-wrap:break-word}
+  .big-ru.long{font-size:clamp(2rem,8.6vw,3.3rem)}
+  .big-ko.long{font-size:clamp(1.6rem,6.6vw,2.6rem)}
+  .wrap{text-wrap:pretty}
+  .en{font-family:'Cormorant Garamond',serif}
+  em{font-style:italic}
+
+  /* ---------- gate ---------- */
+  #gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;
+    background:radial-gradient(90% 70% at 50% 40%,#241c52,#0d0b24 70%);
+    transition:opacity 1.3s ease,visibility 1.3s}
+  #gate.gone{opacity:0;visibility:hidden}
+  .gate-inner{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:2rem}
+  .gate-ru{font-size:clamp(3rem,13vw,5.2rem);line-height:1.05;text-shadow:0 0 40px rgba(247,193,204,.35)}
+  .gate-ko{font-size:clamp(1.6rem,6vw,2.3rem);margin-bottom:1.6rem}
+  .seal{position:relative;width:112px;height:112px;border-radius:50%;border:0;cursor:pointer;
+    background:radial-gradient(circle at 35% 30%,#ffd2dc,#e98aa3 55%,#b8506f);
+    box-shadow:0 10px 40px rgba(233,138,163,.45),inset 0 -6px 14px rgba(120,30,60,.35);
+    transition:transform .4s ease}
+  .seal:hover,.seal:focus-visible{transform:scale(1.07) rotate(6deg);outline:none}
+  .seal svg{width:70%;height:70%;position:absolute;inset:15%}
+  .seal::before,.seal::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(247,193,204,.6);
+    animation:ping 3s ease-out infinite}
+  .seal::after{animation-delay:1.5s}
+  @keyframes ping{0%{transform:scale(.95);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+  .gate-hint{margin-top:1.6rem;font-size:1.05rem;color:var(--soft);animation:breathe 3.5s ease-in-out infinite}
+  .gate-hint .ru,.gate-hint .ko{font-size:1.05em}
+  @keyframes breathe{50%{opacity:.45}}
+
+  /* ---------- scenes ---------- */
+  .scene{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;
+    padding:16vh 1.5rem}
+  .wrap{width:100%;max-width:38rem;text-align:center;text-shadow:0 2px 26px rgba(8,5,25,.45)}
+  .wrap > * + *{margin-top:1.7rem}
+  .tag{font-size:.62em;letter-spacing:.28em;text-transform:uppercase;color:var(--soft);opacity:.85}
+  .tag .ru,.tag .ko{text-transform:none;letter-spacing:.08em;font-size:1.15em}
+  .big-ru{font-size:clamp(2.6rem,11vw,4.6rem);line-height:1.1}
+  .big-ko{font-size:clamp(1.9rem,8vw,3.2rem);line-height:1.2}
+  .big-en{font-size:clamp(2rem,8vw,3.4rem);font-style:italic;font-weight:300;line-height:1.15}
+  .aside{font-size:1.12em;line-height:1.35}
+  .whisper{font-size:.82em;color:var(--soft);font-style:italic}
+
+  /* reveal */
+  .line{opacity:0;transform:translateY(24px);filter:blur(8px);
+    transition:opacity 1.3s ease,transform 1.3s cubic-bezier(.2,.7,.2,1),filter 1.3s ease;
+    transition-delay:calc(var(--i,0)*150ms)}
+  .line.in{opacity:1;transform:none;filter:none}
+
+  /* handwriting wipe for the greeting */
+  .greeting{display:flex;flex-direction:column;gap:.15rem;align-items:center}
+  .write{clip-path:inset(-10% 100% -10% 0);transition:clip-path 2.6s cubic-bezier(.5,.1,.2,1)}
+  .write.in{clip-path:inset(-10% -10% -10% 0)}
+  .greeting .write:nth-child(2){transition-delay:1.2s}
+  .greeting .write:nth-child(3){transition-delay:2.2s}
+
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center}
+  .chip{padding:.55rem 1.1rem;border-radius:999px;border:1px solid rgba(253,246,238,.22);
+    background:rgba(255,255,255,.06);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    font-size:.78em;line-height:1.25;animation:bob 6s ease-in-out infinite}
+  .chip small{display:block;font-size:.86em}
+  .chip:nth-child(2){animation-delay:-2s}.chip:nth-child(3){animation-delay:-4s}
+  @keyframes bob{50%{transform:translateY(-9px)}}
+
+  /* cards */
+  .cards{display:grid;gap:1rem}
+  .card{padding:1.1rem 1.2rem;border-radius:18px;border:1px solid rgba(253,246,238,.16);
+    background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .card .en{display:block;font-size:.9em}
+  .card .ru,.card .ko{display:block;font-size:1.02em;line-height:1.3}
+
+  /* ring of strength */
+  .ring{position:relative;width:min(62vw,230px);aspect-ratio:1;margin-inline:auto;opacity:0;transition:opacity 1.2s}
+  .ring.in{opacity:1}
+  .ring svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+  .ring circle{fill:none;stroke-linecap:round}
+  .ring .track{stroke:rgba(253,246,238,.12);stroke-width:2}
+  .ring .arc{stroke:url(#rg);stroke-width:4;stroke-dasharray:565;stroke-dashoffset:565;
+    transition:stroke-dashoffset 3s cubic-bezier(.3,.1,.2,1) .3s;filter:drop-shadow(0 0 8px rgba(247,193,204,.7))}
+  .ring.in .arc{stroke-dashoffset:0}
+  .ring .arc2{stroke:rgba(242,212,155,.55);stroke-width:1.5;stroke-dasharray:4 10;transform-origin:center;animation:spin 40s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .ring-core{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1}
+  .ring-core .ru{font-size:2.3rem}
+  .ring-core .ko{font-size:1.5rem;margin-top:.15rem}
+
+  /* roles */
+  .roles{list-style:none;display:grid;gap:1.1rem}
+  .role{position:relative;padding-top:.2rem}
+  .role .en{display:block;font-size:1.08em;font-style:italic}
+  .role .sub{display:block;font-size:.9em;line-height:1.3}
+  .role .sub i{font-style:normal;color:var(--soft);margin:0 .5em}
+  .role::before{content:"✦";display:block;font-size:.5em;color:var(--gold);opacity:.8;margin-bottom:.2rem}
+
+  /* polaroids (hidden unless a photo file exists) */
+  .photos{display:flex;justify-content:center;flex-wrap:wrap;gap:1.4rem}
+  .polaroid{display:none;width:min(68vw,270px);padding:11px 11px 40px;background:#fbf5ee;border-radius:3px;
+    box-shadow:0 18px 50px rgba(0,0,0,.5);transform:rotate(var(--r,0deg)) scale(.92) translateY(30px);opacity:0;
+    transition:opacity 1.4s ease,transform 1.6s cubic-bezier(.2,.8,.2,1);position:relative}
+  .polaroid.ready{display:block}
+  .polaroid.in{opacity:1;transform:rotate(var(--r,0deg))}
+  .polaroid.land{width:min(86vw,400px)}
+  .polaroid .frame{overflow:hidden;background:#e9dfd6;position:relative}
+  .polaroid img{width:100%;height:auto;display:block}
+  .polaroid figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:1.1rem;color:#4a3342;text-shadow:none}
+  .polaroid figcaption .ru,.polaroid figcaption .ko{color:#7a4a60}
+  .polaroid.placeholder .frame{aspect-ratio:4/5;display:grid;place-items:center;border:2px dashed #b99aa8;background:#f1e6ea;
+    color:#7a4a60;font:14px/1.4 ui-monospace,Menlo,monospace;text-align:center;padding:1rem}
+  .polaroid.placeholder .frame::after{content:attr(data-hint)}
+  .polaroid.placeholder img{display:none}
+
+  .verbs .role::before{display:none}
+  .verbs .en,.names .en{font-size:1.35em}
+  .gems .en{font-size:1.9em;font-style:italic}
+  .details{list-style:none;display:grid;gap:.7rem;font-size:.95em}
+  .details .aside{font-size:1.05em}
+  /* finale */
+  .orb{width:min(58vw,220px);aspect-ratio:1;margin:0 auto 1rem;border-radius:50%;opacity:0;transition:opacity 2s ease;
+    background:radial-gradient(circle,#fffaf0 0%,#ffe6b8 28%,rgba(255,177,160,.55) 52%,rgba(255,150,170,0) 72%);
+    animation:orb 7s ease-in-out infinite;filter:blur(1px)}
+  .orb.in{opacity:1}
+  @keyframes orb{50%{transform:scale(1.12);filter:blur(3px)}}
+  .love-ru{font-size:clamp(2.8rem,12vw,5rem);line-height:1.1;text-shadow:0 0 50px rgba(255,200,170,.6)}
+  .love-ko{font-size:clamp(2rem,8.5vw,3.4rem)}
+  .sig{font-size:1.15em}
+  .replay{background:none;border:0;color:var(--soft);font:inherit;font-size:.78em;cursor:pointer;padding:.5rem 1rem;
+    border-bottom:1px solid rgba(253,246,238,.3)}
+  .replay:hover{color:var(--ink)}
+
+  /* TODO-part-2 marker is only an HTML comment; nothing is rendered for it */
+
+  @media (min-width:700px){ .cards{grid-template-columns:repeat(3,1fr)} .wrap{max-width:46rem} .cards{margin-inline:-3rem} }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .line,.write,.polaroid,.ring,.orb{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;transition:none!important}
+    .polaroid{transform:rotate(var(--r,0deg))!important}
+    .ring .arc{stroke-dashoffset:0;transition:none}
+    .chip,.orb,.ring .arc2,.seal::before,.seal::after,.gate-hint{animation:none}
+  }
+</style>
+<noscript><style>.line,.write,.ring,.orb{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}#gate{display:none}body.locked{overflow:auto;height:auto}</style></noscript>
+</head>
+
+<body class="locked">
+<div id="sky"></div><div id="dawn"></div>
+<canvas id="fx"></canvas>
+<div id="bar"></div>
+
+<!-- ================= GATE ================= -->
+<div id="gate" role="dialog" aria-label="For you">
+  <div class="gate-inner">
+    <p class="gate-ru ru" lang="ru">Для тебя</p>
+    <p class="gate-ko ko" lang="ko">너를 위해</p>
+    <button id="open" class="seal" aria-label="Open · Открыть · 열기">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs><path id="petal" d="M0 0 C-15 -9 -15 -31 0 -40 C15 -31 15 -9 0 0Z"/></defs>
+        <g transform="translate(50 52)" fill="#fff5f7" opacity=".96">
+          <use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/>
+          <use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+          <circle r="5" fill="#f2d49b"/>
+        </g>
+      </svg>
+    </button>
+    <p class="gate-hint"><span class="en">tap to open</span> · <span class="ru" lang="ru">нажми</span> · <span class="ko" lang="ko">눌러 봐</span></p>
+  </div>
+</div>
+
+<main>
+
+<!-- ================= I · NIGHT ================= -->
+<section class="scene" id="s1">
+  <div class="wrap">
+    <p class="tag line">I · <span class="ru" lang="ru">Ночь</span> · <span class="ko" lang="ko">밤</span></p>
+
+    <h1 class="greeting">
+      <span class="write ru big-ru" lang="ru">Дорогая Justina,</span>
+      <span class="write ko big-ko" lang="ko">사랑하는 Justina,</span>
+      <span class="write en big-en">Dear Justina,</span>
+    </h1>
+
+    <p class="line">I’ve noticed how much you’ve been struggling these days &mdash; and how much of yourself you pour into everything you do.</p>
+
+    <div class="chips stagger">
+      <div class="chip line"><span class="en">your finals</span><small><span class="ru" lang="ru">сессия</span> · <span class="ko" lang="ko">기말고사</span></small></div>
+      <div class="chip line"><span class="en">the gym</span><small><span class="ru" lang="ru">зал</span> · <span class="ko" lang="ko">헬스장</span></small></div>
+      <div class="chip line"><span class="en">your schedule</span><small><span class="ru" lang="ru">расписание</span> · <span class="ko" lang="ko">스케줄</span></small></div>
+    </div>
+
+    <p class="line">Studying for the finals. Going to the gym and not seeing the results yet. Carrying a schedule that is so, so big.</p>
+
+    <p class="line ko aside" lang="ko">요즘 많이 힘들었지.</p>
+    <p class="line ru aside" lang="ru">Я вижу, как тебе непросто.</p>
+  </div>
+</section>
+
+<!-- ================= II · THE SCHEDULE ================= -->
+<section class="scene" id="s2">
+  <div class="wrap stagger">
+    <p class="tag line">II · <span class="ru" lang="ru">Расписание</span> · <span class="ko" lang="ko">스케줄</span></p>
+    <p class="line">I only discovered your schedule yesterday.</p>
+    <p class="line">And I know how truly hard it is to keep running it.</p>
+    <p class="line">Honestly, it hurt a little to accept &mdash; because even though it comes from love, it still means that you struggle more.</p>
+    <p class="line">And it pains me that I can’t help you with it right now.</p>
+    <p class="line ru aside" lang="ru">Мне больно, что я не могу облегчить это для тебя.</p>
+    <p class="line ko aside" lang="ko">지금 당장 도와주지 못해서 마음이 아파.</p>
+    <p class="line">So I wanted to give you these few small words.</p>
+  </div>
+</section>
+
+<!-- ================= III · INSPIRATION ================= -->
+<section class="scene" id="s3">
+  <div class="wrap">
+    <p class="tag line">III · <span class="ru" lang="ru">Вдохновение</span> · <span class="ko" lang="ko">영감</span></p>
+    <p class="line">I’m doing my best to make it obvious to you, to make sure you <em>know</em>: you are doing such a great job.</p>
+    <p class="line ko big-ko" lang="ko">정말 잘하고 있어.</p>
+    <p class="line ru aside" lang="ru">Ты прекрасно справляешься.</p>
+    <p class="line">And you inspire me &mdash; to always become better.</p>
+    <div class="stagger">
+      <p class="line">The way you carry yourself.</p>
+      <p class="line">The way you study.</p>
+      <p class="line">The way you help people at the gym.</p>
+    </div>
+
+    <div class="photos">
+      <figure class="polaroid" data-photo="us-1" style="--r:-3deg">
+        <div class="frame"><img alt="Us" loading="lazy"></div>
+        <figcaption><span class="ru" lang="ru">мы</span> · <span class="ko" lang="ko">우리</span></figcaption>
+      </figure>
+    </div>
+
+    <p class="line">I’m so impressed by how persistent you are, how consistent &mdash; how you always want to reach greatness.</p>
+    <p class="line">And you will. Because that is simply how it works: the people who keep going, arrive.</p>
+    <p class="line ru aside" lang="ru">Ты обязательно дойдёшь.</p>
+    <p class="line ko aside" lang="ko">넌 결국 해낼 거야.</p>
+  </div>
+</section>
+
+<!-- ================= IV · I SEE YOU ================= -->
+<section class="scene" id="s4">
+  <div class="wrap">
+    <p class="tag line">IV · <span class="ru" lang="ru">Я вижу тебя</span> · <span class="ko" lang="ko">다 보여</span></p>
+    <div class="stagger">
+      <p class="line ru big-ru" lang="ru">Я всё замечаю.</p>
+      <p class="line ko big-ko" lang="ko">다 보고 있어.</p>
+      <p class="line big-en">I noticed everything.</p>
+    </div>
+    <p class="line">Every single bit of what you’ve been struggling with. I know it &mdash; and I am still just so impressed.</p>
+    <p class="line">What you do is not ordinary. It is <em>extraordinary</em>.</p>
+    <p class="line ru aside" lang="ru">Это не обычно. Это необыкновенно.</p>
+    <p class="line ko aside" lang="ko">평범하지 않아. 정말 대단해.</p>
+
+    <p class="line">And you deserve&hellip;</p>
+    <div class="cards stagger">
+      <div class="card line"><span class="en">to be loved</span><span class="ru" lang="ru">любви</span><span class="ko" lang="ko">사랑받을 자격</span></div>
+      <div class="card line"><span class="en">to hear the truth</span><span class="ru" lang="ru">правды</span><span class="ko" lang="ko">진실</span></div>
+      <div class="card line"><span class="en">true encouragement</span><span class="ru" lang="ru">поддержки</span><span class="ko" lang="ko">진심 어린 응원</span></div>
+    </div>
+    <p class="line">&hellip;from the bottom of my heart.</p>
+    <p class="line ru aside" lang="ru">От всего сердца.</p>
+    <p class="line ko aside" lang="ko">진심으로, 마음 깊은 곳에서.</p>
+
+    <div class="photos">
+      <figure class="polaroid" data-photo="us-2" style="--r:2.5deg">
+        <div class="frame"><img alt="Us" loading="lazy"></div>
+        <figcaption><span class="ko" lang="ko">너와 나</span> · <span class="ru" lang="ru">ты и я</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= V · SOON ================= -->
+<section class="scene" id="s5">
+  <div class="wrap">
+    <p class="tag line">V · <span class="ru" lang="ru">Скоро</span> · <span class="ko" lang="ko">곧</span></p>
+    <p class="line">In a few weeks, you’ll have your finals.</p>
+    <p class="line ko aside" lang="ko">조금만 더 힘내. 곧이야.</p>
+    <p class="line">We will go to the gym together. We will spend time together.</p>
+    <p class="line">And I’ll be able to&hellip;</p>
+    <ul class="roles verbs stagger">
+      <li class="role line"><span class="en">hug you</span><span class="sub"><span class="ru" lang="ru">обнять тебя</span><i>·</i><span class="ko" lang="ko">안아 줄게</span></span></li>
+      <li class="role line"><span class="en">guide you</span><span class="sub"><span class="ko" lang="ko">이끌어 줄게</span><i>·</i><span class="ru" lang="ru">направлять тебя</span></span></li>
+      <li class="role line"><span class="en">hold you</span><span class="sub"><span class="ru" lang="ru">держать тебя</span><i>·</i><span class="ko" lang="ko">꼭 잡아 줄게</span></span></li>
+      <li class="role line"><span class="en">warm you</span><span class="sub"><span class="ko" lang="ko">따뜻하게 해 줄게</span><i>·</i><span class="ru" lang="ru">согревать тебя</span></span></li>
+      <li class="role line"><span class="en">love you</span><span class="sub"><span class="ru" lang="ru">любить тебя</span><i>·</i><span class="ko" lang="ko">사랑할게</span></span></li>
+    </ul>
+
+    <div class="photos">
+      <figure class="polaroid" data-photo="us-3" style="--r:-2.5deg">
+        <div class="frame"><img alt="Our hands" loading="lazy"></div>
+        <figcaption><span class="ru" lang="ru">рука в руке</span> · <span class="ko" lang="ko">손 잡고</span></figcaption>
+      </figure>
+      <figure class="polaroid" data-photo="us-4" style="--r:2deg">
+        <div class="frame"><img alt="Us at the airport" loading="lazy"></div>
+        <figcaption><span class="ko" lang="ko">함께라서</span> · <span class="ru" lang="ru">вместе</span></figcaption>
+      </figure>
+    </div>
+
+    <p class="line">That is the most precious thing to me. It’s the one thing that keeps me going these days.</p>
+    <p class="line ru aside" lang="ru">Это самое дорогое, что у меня есть.</p>
+    <p class="line ko aside" lang="ko">요즘 나를 버티게 해 주는 건 그게 전부야.</p>
+  </div>
+</section>
+
+<!-- ================= VI · STRENGTH ================= -->
+<section class="scene" id="s6">
+  <div class="wrap">
+    <p class="tag line">VI · <span class="ru" lang="ru">Сила</span> · <span class="ko" lang="ko">힘</span></p>
+
+    <div class="ring">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7c1cc"/><stop offset="1" stop-color="#f2d49b"/></linearGradient></defs>
+        <circle class="track" cx="100" cy="100" r="90"/>
+        <circle class="arc2" cx="100" cy="100" r="98"/>
+        <circle class="arc" cx="100" cy="100" r="90"/>
+      </svg>
+      <div class="ring-core"><span class="ru" lang="ru">Сила</span><span class="ko" lang="ko">강인함</span></div>
+    </div>
+
+    <p class="line">Your mental strength. The way you overcome everything.</p>
+    <div class="stagger">
+      <p class="line ru big-ru long" lang="ru">Никогда не сомневайся в себе.</p>
+      <p class="line ko big-ko long" lang="ko">스스로를 절대 의심하지 마.</p>
+      <p class="line big-en">Never doubt yourself.</p>
+    </div>
+    <p class="line">Not in your studies. Not when the gym is hard. Not when your mind starts overthinking what others think, or what you <em>should</em> do.</p>
+    <p class="line">Because you always do the right thing. You always do the <em>perfect</em> thing.</p>
+
+    <ul class="roles stagger">
+      <li class="role line"><span class="en">the perfect daughter</span><span class="sub"><span class="ru" lang="ru">идеальная дочь</span><i>·</i><span class="ko" lang="ko">완벽한 딸</span></span></li>
+      <li class="role line"><span class="en">the perfect granddaughter</span><span class="sub"><span class="ko" lang="ko">완벽한 손녀</span><i>·</i><span class="ru" lang="ru">идеальная внучка</span></span></li>
+      <li class="role line"><span class="en">the perfect sister</span><span class="sub"><span class="ru" lang="ru">идеальная сестрёнка</span><i>·</i><span class="ko" lang="ko">완벽한 여동생</span></span></li>
+      <li class="role line"><span class="en">the perfect friend</span><span class="sub"><span class="ko" lang="ko">완벽한 친구</span><i>·</i><span class="ru" lang="ru">идеальная подруга</span></span></li>
+      <li class="role line"><span class="en">the perfect girlfriend</span><span class="sub"><span class="ru" lang="ru">идеальная девушка</span><i>·</i><span class="ko" lang="ko">완벽한 여자친구</span></span></li>
+      <li class="role line"><span class="en">the perfect fiancée</span><span class="sub"><span class="ko" lang="ko">완벽한 약혼녀</span><i>·</i><span class="ru" lang="ru">идеальная невеста</span></span></li>
+      <li class="role line"><span class="en">and, one day, the perfect wife</span><span class="sub"><span class="ru" lang="ru">идеальная жена</span><i>·</i><span class="ko" lang="ko">완벽한 아내</span></span></li>
+    </ul>
+
+    <p class="line">You are perfect exactly the way you are &mdash; and I want you to know that yourself.</p>
+    <p class="line ru aside" lang="ru">Ты идеальна такая, какая есть.</p>
+    <p class="line ko aside" lang="ko">있는 그대로의 너, 그걸로 충분히 완벽해.</p>
+
+    <div class="photos">
+      <figure class="polaroid" data-photo="us-5" style="--r:-2deg">
+        <div class="frame"><img alt="Us" loading="lazy"></div>
+        <figcaption><span class="ru" lang="ru">моя сила</span> · <span class="ko" lang="ko">나의 힘</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VII · LIGHT ================= -->
+<section class="scene" id="s7">
+  <div class="wrap">
+    <p class="tag line">VII · <span class="ru" lang="ru">Свет</span> · <span class="ko" lang="ko">빛</span></p>
+    <p class="line">And you are so much more than &ldquo;a woman who has a boyfriend.&rdquo;</p>
+    <div class="stagger">
+      <p class="line big-en">You are ethereal.</p>
+      <p class="line ru big-ru" lang="ru">Ты неземная.</p>
+      <p class="line ko big-ko" lang="ko">넌 눈부셔.</p>
+    </div>
+    <p class="line">You mean the world to me.</p>
+    <p class="line ko aside" lang="ko">너는 나의 온 세상이야.</p>
+    <p class="line ru aside" lang="ru">Ты — весь мой мир.</p>
+    <p class="line">The way you brighten my mind, my eyes, my mood, my life &mdash; every single time.</p>
+    <p class="line">It is an honor to be beside you. To live life with you.</p>
+    <p class="line ru aside" lang="ru">Для меня честь быть рядом с тобой.</p>
+    <p class="line ko aside" lang="ko">네 곁에 있다는 게 나에겐 영광이야.</p>
+
+    <div class="photos">
+      <figure class="polaroid" data-photo="us-6" style="--r:2.5deg">
+        <div class="frame"><img alt="Us" loading="lazy"></div>
+        <figcaption><span class="ko" lang="ko">내 사람</span> · <span class="ru" lang="ru">мой человек</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VIII · BEAUTY ================= -->
+<section class="scene" id="s8">
+  <div class="wrap">
+    <p class="tag line">VIII · <span class="ru" lang="ru">Красота</span> · <span class="ko" lang="ko">아름다움</span></p>
+    <p class="line">You reached a really deep place in my heart &mdash; something I only came to realize a few days, a few weeks ago.</p>
+    <p class="line">And I want you to realize how much you mean to others &mdash; and to me, most of all.</p>
+    <p class="line">The way you can’t see yourself the way I see you pains me even more.</p>
+    <p class="line ru aside" lang="ru">Мне больно, что ты не видишь себя моими глазами.</p>
+    <p class="line ko aside" lang="ko">네가 너를 내가 보는 대로 보지 못하는 게 더 아파.</p>
+
+    <div class="stagger">
+      <p class="line big-en">I wish you could know how beautiful you are.</p>
+      <p class="line ru big-ru long" lang="ru">Ты невероятно красива.</p>
+      <p class="line ko big-ko long" lang="ko">넌 정말 아름다워.</p>
+    </div>
+
+    <p class="line">Whatever the time, whatever the circumstances &mdash; you are, and you always will be, the most beautiful woman in the whole wide world to me.</p>
+    <p class="line ru aside" lang="ru">Для меня ты — самая красивая на всём свете.</p>
+    <p class="line ko aside" lang="ko">내 눈엔 세상에서 제일 아름다운 사람이야.</p>
+
+    <div class="photos">
+      <figure class="polaroid" data-photo="us-7" style="--r:-1.5deg">
+        <div class="frame"><img alt="Us by the sea" loading="lazy"></div>
+        <figcaption><span class="ru" lang="ru">ты — свет</span> · <span class="ko" lang="ko">너는 빛이야</span></figcaption>
+      </figure>
+    </div>
+
+    <ul class="details stagger">
+      <li class="line">The way your hair falls around your face.</li>
+      <li class="line">The way your glasses sit on your face, perfectly.</li>
+      <li class="line">The way your eyes shine bright when you look at me.</li>
+      <li class="line ko aside" lang="ko">나를 바라볼 때 반짝이는 네 눈.</li>
+      <li class="line">The way your cute nose and lips move when you speak and laugh.</li>
+      <li class="line">The way your teeth shine when you smile.</li>
+      <li class="line">The way your cheeks move &mdash; so cute, so sexy &mdash; whenever you talk or laugh.</li>
+      <li class="line ru aside" lang="ru">Каждое твоё движение.</li>
+      <li class="line">The way your whole self moves.</li>
+    </ul>
+
+    <p class="line">I turn into a complete fool when I look at you &mdash; all I can think is: <em>wow. That’s my girl.</em></p>
+    <p class="line ru aside" lang="ru">Вау. Это моя девушка.</p>
+    <p class="line ko aside" lang="ko">와, 내 여자친구라니.</p>
+    <p class="line">The same when I see you sleeping. When I see you waking up. When I see you on your worst days &mdash; your worst by your own count, because for me it’s never your worst day. Honestly.</p>
+    <p class="line ru aside" lang="ru">Для меня у тебя не бывает плохих дней.</p>
+    <p class="line ko aside" lang="ko">나에겐 네 최악의 날 같은 건 없어.</p>
+    <p class="line">And your beauty is as strong as your inner self &mdash; which is phenomenal.</p>
+    <p class="line ru aside" lang="ru">Твоя красота так же сильна, как твоя душа.</p>
+    <p class="line ko aside" lang="ko">네 아름다움은 네 마음만큼이나 강해.</p>
+  </div>
+</section>
+
+<!-- ================= IX · PROMISE ================= -->
+<section class="scene" id="s9">
+  <div class="wrap">
+    <p class="tag line">IX · <span class="ru" lang="ru">Обещание</span> · <span class="ko" lang="ko">약속</span></p>
+    <p class="line">The point is: <em>I love you.</em> I am so proud of you.</p>
+    <p class="line ru aside" lang="ru">Я так тобой горжусь.</p>
+    <p class="line ko aside" lang="ko">네가 정말 자랑스러워.</p>
+    <p class="line">Keep going. Never lose faith in what you’re doing.</p>
+    <p class="line">You are loved. You are cared for. And I will be the one who makes your life the most beautiful story you could ever have dreamed of.</p>
+
+    <ul class="roles names stagger">
+      <li class="role line"><span class="en">you are my princess</span><span class="sub"><span class="ru" lang="ru">моя принцесса</span><i>·</i><span class="ko" lang="ko">나의 공주님</span></span></li>
+      <li class="role line"><span class="en">you are my butterfly</span><span class="sub"><span class="ko" lang="ko">나의 나비</span><i>·</i><span class="ru" lang="ru">моя бабочка</span></span></li>
+      <li class="role line"><span class="en">you are my girlfriend</span><span class="sub"><span class="ru" lang="ru">моя любимая</span><i>·</i><span class="ko" lang="ko">내 여자친구</span></span></li>
+    </ul>
+    <p class="line">&hellip;but you mean the world to me.</p>
+
+    <p class="line">I will never stop loving you. Never stop caring for you. Never stop treating you well &mdash; whatever happens.</p>
+    <p class="line ru aside" lang="ru">Никогда не перестану.</p>
+    <p class="line ko aside" lang="ko">절대 멈추지 않을 거야.</p>
+
+    <div class="photos">
+      <figure class="polaroid" data-photo="us-8" style="--r:2deg">
+        <div class="frame"><img alt="Us" loading="lazy"></div>
+        <figcaption><span class="ru" lang="ru">всегда рядом</span> · <span class="ko" lang="ko">늘 곁에</span></figcaption>
+      </figure>
+    </div>
+
+    <p class="line">I am ready to hear everything &mdash; whether you’re in pain, sad, happy, or anxious. I will always be by your side, because that is who I want to be, and what I want to give you.</p>
+    <p class="line ru aside" lang="ru">Я всегда рядом.</p>
+    <p class="line ko aside" lang="ko">항상 네 곁에 있을게.</p>
+    <p class="line">That’s everything &mdash; because of the way you treat me, and because you inspire me to always become better. This inspiration comes only from you.</p>
+  </div>
+</section>
+
+<!-- ================= X · YOURSELF ================= -->
+<section class="scene" id="s10">
+  <div class="wrap">
+    <p class="tag line">X · <span class="ru" lang="ru">Ты сама</span> · <span class="ko" lang="ko">너 자신</span></p>
+    <p class="line">The way you motivate yourself. The way you discipline yourself.</p>
+    <p class="line">And the only last thing I wish you could do is&hellip;</p>
+    <div class="stagger">
+      <p class="line big-en">love yourself.</p>
+      <p class="line ru big-ru long" lang="ru">Люби себя.</p>
+      <p class="line ko big-ko long" lang="ko">너 자신을 사랑해 줘.</p>
+    </div>
+    <p class="line">Because, my love, from the bottom of my heart, you are the most&hellip;</p>
+    <ul class="roles gems stagger">
+      <li class="role line"><span class="en">phenomenal</span><span class="sub"><span class="ru" lang="ru">феноменальная</span><i>·</i><span class="ko" lang="ko">경이로운</span></span></li>
+      <li class="role line"><span class="en">exquisite</span><span class="sub"><span class="ko" lang="ko">우아한</span><i>·</i><span class="ru" lang="ru">изысканная</span></span></li>
+      <li class="role line"><span class="en">ethereal</span><span class="sub"><span class="ru" lang="ru">неземная</span><i>·</i><span class="ko" lang="ko">눈부신</span></span></li>
+      <li class="role line"><span class="en">magnificent</span><span class="sub"><span class="ko" lang="ko">찬란한</span><i>·</i><span class="ru" lang="ru">великолепная</span></span></li>
+    </ul>
+    <p class="line">&hellip;woman in the world.</p>
+    <p class="line ru aside" lang="ru">женщина на свете.</p>
+    <p class="line ko aside" lang="ko">세상에서 가장.</p>
+  </div>
+</section>
+
+<!-- MORE CHAPTERS GO HERE: copy any <section class="scene"> above as a template, then change the tag line and text. -->
+
+<!-- ================= FINALE ================= -->
+<section class="scene" id="s11">
+  <div class="wrap">
+    <div class="orb"></div>
+    <div class="stagger">
+      <p class="line ru love-ru" lang="ru">Я люблю тебя</p>
+      <p class="line ko love-ko" lang="ko">진심으로 사랑해</p>
+      <p class="line big-en">I love you, sincerely.</p>
+    </div>
+    <p class="line sig"><span class="ru" lang="ru">Твой навсегда</span> · <span class="ko" lang="ko">영원히 너의 사람</span></p>
+    <button class="replay line" id="replay"><span class="en">read again</span> · <span class="ru" lang="ru">ещё раз</span> · <span class="ko" lang="ko">다시 읽기</span></button>
+  </div>
+</section>
+
+</main>
+
+<script>
+(() => {
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const setupMode = /(^|[?&#])setup\b/.test(location.search + location.hash);
+  if (setupMode) document.body.classList.add('setup');
+
+  /* ---------- photos: use photos/us-N.(jpg|jpeg|png|webp); hide slot if missing ---------- */
+  const EXT = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'];
+  $$('.polaroid').forEach(fig => {
+    const name = fig.dataset.photo, img = $('img', fig);
+    $('.frame', fig).dataset.hint = 'photos/' + name + '.jpg   (add ?setup to the URL to see slots)';
+    let i = 0;
+    const next = () => {
+      if (i >= EXT.length) { if (setupMode) fig.classList.add('ready', 'placeholder'); return; }
+      const src = `photos/${name}.${EXT[i++]}`, probe = new Image();
+      probe.onload = () => { img.src = src; if (probe.naturalWidth > probe.naturalHeight) fig.classList.add('land'); fig.classList.add('ready'); };
+      probe.onerror = next;
+      probe.src = src;
+    };
+    next();
+  });
+
+  /* ---------- scroll reveal ---------- */
+  $$('.stagger').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
+  $$('.greeting .write').forEach((c, i) => c.style.setProperty('--i', i));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .25, rootMargin: '0px 0px -8% 0px' });
+  const observeAll = () => $$('.line,.write,.ring,.polaroid,.orb').forEach(el => io.observe(el));
+
+  /* ---------- night -> dawn colour journey ---------- */
+  const KEYS = [
+    [0,   '#0d0b24', '#1d1a47'],   // night
+    [.35, '#1a1233', '#3a1f55'],   // twilight
+    [.65, '#2a1432', '#7a3556'],   // rose dusk
+    [1,   '#3a1c34', '#96474f']    // dawn
+  ];
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const smooth = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+  let prog = 0;
+  const root = document.documentElement;
+  function setSky(p) {
+    let k = 0; while (k < KEYS.length - 2 && p > KEYS[k + 1][0]) k++;
+    const a = KEYS[k], b = KEYS[k + 1], t = Math.min(1, Math.max(0, (p - a[0]) / (b[0] - a[0])));
+    root.style.setProperty('--top',    `rgb(${mix(hex(a[1]), hex(b[1]), t)})`);
+    root.style.setProperty('--bottom', `rgb(${mix(hex(a[2]), hex(b[2]), t)})`);
+    root.style.setProperty('--glow', smooth((p - .25) / .75).toFixed(3));
+  }
+  const bar = $('#bar');
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    prog = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    bar.style.transform = `scaleX(${prog})`;
+    setSky(prog);
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  /* ---------- falling snow + sakura petals + stars ---------- */
+  const cv = $('#fx'), ctx = cv.getContext('2d');
+  let W, H, dpr, snow = [], petals = [], stars = [], bursts = [];
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const mkPetal = init => ({ x: rand(-40, W + 40), y: init ? rand(-H, H) : rand(-60, -10), s: rand(6, 12),
+    v: rand(24, 50), ph: rand(0, 6.28), rot: rand(0, 6.28), spin: rand(-1.3, 1.3), flip: rand(0, 6.28),
+    sway: rand(14, 40), hue: rand(335, 352) });
+  function seed() {
+    const area = (W * H) / (1280 * 720);
+    snow  = Array.from({ length: Math.round(55 * area + 25) }, () => ({ x: rand(0, W), y: rand(0, H), r: rand(.8, 2.4), v: rand(10, 28), ph: rand(0, 6.28), a: rand(.25, .7) }));
+    petals = Array.from({ length: Math.round(14 * area + 9) }, () => mkPetal(true));
+    stars = Array.from({ length: Math.round(80 * area + 40) }, () => ({ x: rand(0, W), y: rand(0, H), r: rand(.4, 1.5), ph: rand(0, 6.28), sp: rand(.6, 2) }));
+  }
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed();
+  }
+  addEventListener('resize', resize); resize();
+
+  function petalPath(s) {
+    ctx.beginPath(); ctx.moveTo(0, -s);
+    ctx.bezierCurveTo(s * .9, -s * .6, s * .7, s * .7, 0, s);
+    ctx.bezierCurveTo(-s * .7, s * .7, -s * .9, -s * .6, 0, -s); ctx.fill();
+  }
+  function drawPetal(p, alpha) {
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+    ctx.scale(1, Math.abs(Math.cos(p.flip)) * .7 + .3);
+    ctx.globalAlpha = alpha; ctx.fillStyle = `hsl(${p.hue},90%,86%)`; petalPath(p.s); ctx.restore();
+  }
+  function spark(x, y, r, a) {
+    ctx.globalAlpha = a; ctx.fillStyle = '#ffe9b8';
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
+  }
+  function burst(x, y, n = 12) {
+    if (reduce) return;
+    for (let i = 0; i < n; i++) {
+      const ang = rand(0, 6.283), sp = rand(60, 220), isP = Math.random() < .6;
+      bursts.push({ x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 60, life: 0, max: rand(1.1, 2),
+        petal: isP, s: rand(5, 9), rot: rand(0, 6.28), vr: rand(-4, 4), hue: rand(335, 352), flip: rand(0, 6) });
+    }
+  }
+  addEventListener('pointerdown', e => burst(e.clientX, e.clientY, 9));
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now; const t = now / 1000;
+    ctx.clearRect(0, 0, W, H);
+    const night = 1 - smooth(prog * 1.3);
+
+    for (const s of stars) {
+      const tw = .5 + .5 * Math.sin(t * s.sp + s.ph);
+      ctx.globalAlpha = (.2 + .8 * tw) * (.12 + .88 * night) * .85;
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+    }
+    ctx.fillStyle = '#fff';
+    for (const s of snow) {
+      s.y += s.v * dt; s.x += Math.sin(t * .6 + s.ph) * 9 * dt;
+      if (s.y > H + 4) { s.y = -4; s.x = rand(0, W); }
+      ctx.globalAlpha = s.a * (1 - prog * .35); ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+    }
+    const n = Math.round(petals.length * (.3 + .7 * prog));
+    for (let i = 0; i < n; i++) {
+      const p = petals[i];
+      p.y += p.v * dt; p.x += Math.sin(t * .8 + p.ph) * p.sway * dt + 6 * dt;
+      p.rot += p.spin * dt; p.flip += dt * 2.2;
+      if (p.y > H + 30 || p.x > W + 60) petals[i] = mkPetal(false);
+      drawPetal(p, .85);
+    }
+    for (let i = bursts.length - 1; i >= 0; i--) {
+      const b = bursts[i]; b.life += dt;
+      if (b.life > b.max) { bursts.splice(i, 1); continue; }
+      b.vy += 140 * dt; b.vx *= .985; b.x += b.vx * dt; b.y += b.vy * dt; b.rot += b.vr * dt; b.flip += dt * 5;
+      const a = 1 - b.life / b.max;
+      if (b.petal) drawPetal({ x: b.x, y: b.y, s: b.s, rot: b.rot, flip: b.flip, hue: b.hue }, a);
+      else spark(b.x, b.y, 2 + 2 * a, a);
+    }
+    ctx.globalAlpha = 1;
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ---------- gate ---------- */
+  $('#open').addEventListener('click', () => {
+    document.body.classList.remove('locked');
+    $('#gate').classList.add('gone');
+    scrollTo(0, 0); onScroll();
+    burst(innerWidth / 2, innerHeight / 2, 34);
+    setTimeout(observeAll, 500);
+    setTimeout(() => $('#gate').remove(), 1500);
+  });
+
+  $('#replay').addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+})();
+</script>
+</body>
+</html>
